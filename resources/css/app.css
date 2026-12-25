@@ -1,0 +1,365 @@
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    @import "tailwindcss";
+
+    @theme {
+    --color-space: #1E1B3A;
+    --color-nebula: #2D2654;
+    --color-lavender: #B8A9E8;
+    --color-pink: #FFB5D8;
+    --color-butter: #FFE699;
+    --color-mint: #A8E6CF;
+    --color-peach: #FF9A76;
+    --color-cream: #FFF8E7;
+    --color-lilac: #9B92C4;
+
+    --font-display: "Fredoka", sans-serif;
+    --font-body: "Quicksand", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-wiggle: wiggle 2.5s ease-in-out infinite;
+    --animate-twinkle: twinkle 3s ease-in-out infinite;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+    }
+    @keyframes twinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+    }
+    }
+
+    @layer base {
+    html { scroll-behavior: smooth; }
+    body {
+        background-color: var(--color-space);
+        color: var(--color-cream);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); }
+    }
+
+    @layer components {
+    .container-editorial {
+        max-width: 80rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+        /* =========================================================
+    ADMIN PANEL — Cosmic Scrapbook Theme
+    ========================================================= */
+
+    /* Override Filament dark palette */
+    :root {
+    --fi-body-bg: #1E1B3A;
+    --fi-section-bg: #2D2654;
+    }
+
+    /* Body panel admin */
+    .fi-body {
+    background-color: #1E1B3A !important;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(184, 169, 232, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 181, 216, 0.06) 0%, transparent 40%);
+    }
+
+    /* Sidebar */
+    .fi-sidebar {
+    background-color: #18152F !important;
+    border-right: 2px dashed rgba(184, 169, 232, 0.25) !important;
+    }
+
+    .fi-sidebar-item-label {
+    font-family: "Fredoka", sans-serif !important;
+    font-weight: 500;
+    }
+
+    /* Nav active item — warna oranye pastel dengan efek sticker */
+    .fi-sidebar-item.fi-active > a,
+    .fi-sidebar-item.fi-active .fi-sidebar-item-button {
+    background-color: #FF9A76 !important;
+    color: #1E1B3A !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 3px 3px 0 0 #FFE699;
+    font-weight: 700;
+    }
+
+    .fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: #1E1B3A !important;
+    }
+
+    /* Sidebar group label */
+    .fi-sidebar-group-label {
+    color: #FFE699 !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.9;
+    }
+
+    /* Topbar */
+    .fi-topbar {
+    background-color: rgba(30, 27, 58, 0.85) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 2px dashed rgba(184, 169, 232, 0.25) !important;
+    }
+
+    .fi-logo {
+    font-family: "Fredoka", sans-serif !important;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #FFF8E7;
+    }
+
+    /* Section / card */
+    .fi-section {
+    background-color: #2D2654 !important;
+    border: 2px dashed rgba(184, 169, 232, 0.35) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 6px 6px 0 0 rgba(255, 230, 153, 0.12);
+    }
+
+    /* Widget card */
+    .fi-wi-stats-overview-stat {
+    background-color: #2D2654 !important;
+    border: 2px dashed rgba(184, 169, 232, 0.35) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 5px 5px 0 0 rgba(255, 230, 153, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fi-wi-stats-overview-stat:hover {
+    transform: translate(-3px, -3px) rotate(-0.5deg);
+    box-shadow: 8px 8px 0 0 rgba(255, 230, 153, 0.2);
+    }
+
+    /* Primary button — orange sticker */
+    .fi-btn.fi-color-primary {
+    background-color: #FF9A76 !important;
+    color: #1E1B3A !important;
+    border: 2px solid #1E1B3A !important;
+    border-radius: 9999px !important;
+    box-shadow: 3px 3px 0 0 #FFE699 !important;
+    font-family: "Fredoka", sans-serif !important;
+    font-weight: 600 !important;
+    transition: all 0.15s ease;
+    }
+
+    .fi-btn.fi-color-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 0 #FFE699 !important;
+    }
+
+    /* Secondary button */
+    .fi-btn.fi-color-gray {
+    background-color: #2D2654 !important;
+    border: 2px solid rgba(184, 169, 232, 0.5) !important;
+    border-radius: 9999px !important;
+    color: #FFF8E7 !important;
+    }
+
+    .fi-btn.fi-color-gray:hover {
+    border-color: #FFB5D8 !important;
+    color: #FFB5D8 !important;
+    }
+
+    /* Page heading */
+    .fi-header-heading {
+    font-family: "Fredoka", sans-serif !important;
+    font-weight: 700;
+    color: #FFF8E7 !important;
+    }
+
+    /* Table */
+    .fi-ta-table {
+    background-color: #2D2654 !important;
+    }
+
+    .fi-ta-row {
+    border-color: rgba(184, 169, 232, 0.15) !important;
+    }
+
+    .fi-ta-row:hover {
+    background-color: rgba(255, 154, 118, 0.08) !important;
+    }
+
+    /* Badge */
+    .fi-badge {
+    border-radius: 9999px !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 0.7rem !important;
+    }
+
+    /* Input */
+    .fi-input,
+    .fi-select-input,
+    .fi-textarea {
+    background-color: #1E1B3A !important;
+    border: 2px dashed rgba(184, 169, 232, 0.4) !important;
+    border-radius: 0.75rem !important;
+    color: #FFF8E7 !important;
+    font-family: "Quicksand", sans-serif !important;
+    }
+
+    .fi-input:focus,
+    .fi-select-input:focus,
+    .fi-textarea:focus {
+    border-color: #FF9A76 !important;
+    border-style: solid !important;
+    box-shadow: 0 0 0 3px rgba(255, 154, 118, 0.15) !important;
+    }
+
+    /* Floating star decorations on body */
+    .fi-body::before {
+    content: "✦";
+    position: fixed;
+    top: 10%;
+    left: 3%;
+    font-size: 1.5rem;
+    color: #FFE699;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: twinkle 3s ease-in-out infinite;
+    z-index: 0;
+    }
+
+    .fi-body::after {
+    content: "★";
+    position: fixed;
+    bottom: 15%;
+    right: 4%;
+    font-size: 2rem;
+    color: #FFB5D8;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: twinkle 4s ease-in-out infinite 1s;
+    z-index: 0;
+    }
+
+    @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    }
+
+    /* Smooth transitions everywhere */
+    .fi-sidebar-item-button,
+    .fi-btn,
+    .fi-ta-row {
+    transition: all 0.15s ease !important;
+    }
+
+    @media (min-width: 768px) {
+        .container-editorial { padding-left: 2.5rem; padding-right: 2.5rem; }
+    }
+    @media (min-width: 1024px) {
+        .container-editorial { padding-left: 4rem; padding-right: 4rem; }
+    }
+
+    .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--color-butter);
+        background-color: var(--color-nebula);
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        border-radius: 9999px;
+        border: 2px dashed var(--color-lavender);
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        background-color: var(--color-peach);
+        color: var(--color-space);
+        font-family: var(--font-display);
+        font-weight: 600;
+        border: 3px solid var(--color-space);
+        box-shadow: 4px 4px 0 0 var(--color-butter);
+        transition: all 0.15s ease;
+    }
+    .btn-primary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 var(--color-butter);
+    }
+
+    .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        border: 2px solid var(--color-lavender);
+        color: var(--color-cream);
+        font-family: var(--font-display);
+        font-weight: 500;
+        transition: all 0.15s ease;
+    }
+    .btn-outline:hover {
+        background-color: var(--color-nebula);
+        border-color: var(--color-pink);
+        color: var(--color-pink);
+    }
+
+    .glass-card {
+        background-color: var(--color-nebula);
+        border: 2px dashed var(--color-lavender);
+        border-radius: 1.5rem;
+        box-shadow: 6px 6px 0 0 rgba(255, 230, 153, 0.15);
+        position: relative;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--color-cream);
+    }
+    @media (min-width: 768px) {
+        .section-title { font-size: 4rem; }
+    }
+
+    .sticker {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 0.75rem;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.875rem;
+        box-shadow: 3px 3px 0 0 rgba(0,0,0,0.35);
+    }
+
+    .cosmic-dot {
+        position: absolute;
+        border-radius: 9999px;
+        pointer-events: none;
+    }
+    }
+
+        @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+    animation: marquee 25s linear infinite;
+    }
