@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PersonalCompetition extends Model
 {
+    use BelongsToCurrentUser;
+
     use HasFactory, SoftDeletes;
 
     protected $table = 'personal_competitions';

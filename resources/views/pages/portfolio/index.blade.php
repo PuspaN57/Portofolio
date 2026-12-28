@@ -6,15 +6,13 @@
 @section('content')
 
 <section class="relative container-editorial pt-16 pb-12 overflow-hidden">
-    <span class="absolute top-10 right-10 text-butter text-3xl animate-twinkle">✦</span>
-    <span class="absolute top-32 left-6 text-pink text-2xl animate-twinkle" style="animation-delay:1s">★</span>
 
-    <p class="eyebrow mb-4">🚀 Selected Works</p>
+    <p class="eyebrow mb-4">Semua bidang</p>
     <h1 class="font-display font-bold text-4xl md:text-6xl tracking-tight">
-        My <span class="text-pink">Portfolio.</span>
+        Karya <span class="text-pink">aku.</span>
     </h1>
     <p class="mt-4 text-lavender max-w-xl font-medium">
-        A collection of 3D artworks, design projects, and software experiments.
+        3D, animasi, ilustrasi, desain, dan aplikasi.
     </p>
 </section>
 
@@ -24,7 +22,7 @@
         {{-- Search --}}
         <div class="relative flex-1 min-w-[200px] max-w-md">
             <input type="text" name="q" value="{{ request('q') }}"
-                   placeholder="Search projects..."
+                   placeholder="Cari karya..."
                    class="w-full px-4 py-2.5 rounded-full bg-nebula border-2 border-dashed border-lavender/50 text-cream placeholder-lilac focus:outline-none focus:border-pink font-medium text-sm">
         </div>
 
@@ -32,7 +30,7 @@
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('portfolio', array_filter(['q' => request('q')])) }}"
                class="sticker text-xs {{ !request('category') ? 'bg-pink text-space' : 'bg-nebula text-lavender border border-dashed border-lavender/50' }}">
-                ✨ All
+                Semua
             </a>
             @foreach($categories as $cat)
                 <a href="{{ route('portfolio', array_filter(['category' => $cat->slug, 'q' => request('q')])) }}"
@@ -42,7 +40,7 @@
             @endforeach
         </div>
 
-        <button type="submit" class="btn-primary text-sm">Search 🔍</button>
+        <button type="submit" class="btn-primary text-sm">Cari</button>
     </form>
 </section>
 
@@ -64,10 +62,10 @@
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  loading="lazy">
                         @else
-                            <div class="w-full h-full flex items-center justify-center text-lilac font-mono text-xs">NO IMAGE 🪐</div>
+                            <div class="w-full h-full flex items-center justify-center text-lilac font-mono text-xs">Belum ada gambar</div>
                         @endif
                         @if($project->is_featured)
-                            <span class="absolute top-3 right-3 sticker bg-butter text-space text-xs">⭐ Featured</span>
+                            <span class="absolute top-3 right-3 sticker bg-butter text-space text-xs">Pilihan</span>
                         @endif
                     </div>
                     <div class="p-6">

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PersonalBudget extends Model
 {
+    use BelongsToCurrentUser;
+
     protected $table = 'personal_budgets';
     protected $fillable = ['user_id', 'category_id', 'month', 'budget_amount', 'spent_amount', 'notes'];
 

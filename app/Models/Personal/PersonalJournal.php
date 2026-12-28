@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PersonalJournal extends Model
 {
+    use BelongsToCurrentUser;
+
     use HasFactory;
 
     protected $table = 'personal_journals';

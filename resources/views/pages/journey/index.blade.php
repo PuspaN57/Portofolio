@@ -6,10 +6,8 @@
 @section('content')
 
 <section class="relative container-editorial pt-16 pb-12 overflow-hidden">
-    <span class="absolute top-10 right-10 text-butter text-3xl animate-twinkle">✦</span>
-    <span class="absolute top-32 left-6 text-pink text-2xl animate-float">🪐</span>
 
-    <p class="eyebrow mb-4">🌙 My Journey</p>
+    <p class="eyebrow mb-4">My Journey</p>
     <h1 class="font-display font-bold text-4xl md:text-6xl tracking-tight">
         Every Experience <br>Has a <span class="text-pink">Story.</span>
     </h1>
@@ -20,7 +18,7 @@
 
 {{-- TIMELINE --}}
 <section class="container-editorial pb-16 border-t-2 border-dashed border-lavender/30 pt-12">
-    <p class="eyebrow mb-3">🛸 Timeline</p>
+    <p class="eyebrow mb-3">Timeline</p>
     <h2 class="section-title mb-8">The <span class="text-butter">Journey.</span></h2>
 
     @if($timeline->isEmpty())
@@ -51,7 +49,7 @@
 
 {{-- EXPERIENCES --}}
 <section class="container-editorial pb-16 border-t-2 border-dashed border-lavender/30 pt-12">
-    <p class="eyebrow mb-3">🚀 Experience</p>
+    <p class="eyebrow mb-3">Experience</p>
     <h2 class="section-title mb-8">Professional <span class="text-mint">Path.</span></h2>
 
     @if($experiences->isEmpty())
@@ -79,7 +77,7 @@
 
 {{-- EDUCATION --}}
 <section class="container-editorial pb-16 border-t-2 border-dashed border-lavender/30 pt-12">
-    <p class="eyebrow mb-3">🎓 Education</p>
+    <p class="eyebrow mb-3">Education</p>
     <h2 class="section-title mb-8">Academic <span class="text-lavender">Journey.</span></h2>
 
     @if($educations->isEmpty())
@@ -104,7 +102,7 @@
 
 {{-- ACHIEVEMENTS --}}
 <section class="container-editorial pb-16 border-t-2 border-dashed border-lavender/30 pt-12">
-    <p class="eyebrow mb-3">🏆 Achievements</p>
+    <p class="eyebrow mb-3">Achievements</p>
     <h2 class="section-title mb-8">Milestones <span class="text-pink">& Awards.</span></h2>
 
     @if($achievements->isEmpty())
@@ -124,7 +122,7 @@
 
 {{-- ALBUMS --}}
 <section class="container-editorial pb-24 border-t-2 border-dashed border-lavender/30 pt-12">
-    <p class="eyebrow mb-3">📸 Memory Gallery</p>
+    <p class="eyebrow mb-3">Memory Gallery</p>
     <h2 class="section-title mb-8">Documentation <span class="text-butter">Albums.</span></h2>
 
     @if($albums->isEmpty())

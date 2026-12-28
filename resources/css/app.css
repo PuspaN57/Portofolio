@@ -1,60 +1,56 @@
-    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-    @import "tailwindcss";
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/quicksand";
+@import "tailwindcss";
 
-    @theme {
-    --color-space: #1E1B3A;
-    --color-nebula: #2D2654;
-    --color-lavender: #B8A9E8;
-    --color-pink: #FFB5D8;
-    --color-butter: #FFE699;
-    --color-mint: #A8E6CF;
-    --color-peach: #FF9A76;
-    --color-cream: #FFF8E7;
-    --color-lilac: #9B92C4;
+/* Tema "kertas & stiker". Nama token lama dipertahankan supaya semua halaman ikut berubah:
+   space = warna kertas, nebula = kartu, cream = tinta (teks). */
+@theme {
+    --color-space: #FFF6E3;
+    --color-nebula: #FFFFFF;
+    --color-cream: #1F2150;
+    --color-lavender: #454873;
+    --color-lilac: #66698C;
+    --color-pink: #C4245F;
+    --color-butter: #2448C8;
+    --color-mint: #0E7A4E;
+    --color-peach: #D9431F;
+    --color-sun: #FFC93C;
+    --color-charcoal: #FFFFFF;
+    --color-warm: #1F2150;
+    --color-accent: #D9431F;
+    --color-muted: #66698C;
 
-    --font-display: "Fredoka", sans-serif;
-    --font-body: "Quicksand", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-display: "Fredoka Variable", sans-serif;
+    --font-body: "Quicksand Variable", sans-serif;
+    --font-mono: ui-monospace, "JetBrains Mono", monospace;
 
     --animate-float: float 6s ease-in-out infinite;
-    --animate-wiggle: wiggle 2.5s ease-in-out infinite;
     --animate-twinkle: twinkle 3s ease-in-out infinite;
 
-    @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-    }
-    @keyframes wiggle {
-        0%, 100% { transform: rotate(-3deg); }
-        50% { transform: rotate(3deg); }
-    }
-    @keyframes twinkle {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
-    }
-    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+}
 
-    @layer base {
+@layer base {
     html { scroll-behavior: smooth; }
     body {
         background-color: var(--color-space);
+        background-image:
+            linear-gradient(rgba(36, 72, 200, .07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(36, 72, 200, .07) 1px, transparent 1px);
+        background-size: 32px 32px;
         color: var(--color-cream);
         font-family: var(--font-body);
         -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, h4, h5 { font-family: var(--font-display); }
-    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+}
 
-    @layer components {
-    .container-editorial {
-        max-width: 80rem;
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
+@layer components {
+    .container-editorial { max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
 
-        /* =========================================================
+    /* =========================================================
     ADMIN PANEL — Cosmic Scrapbook Theme
     ========================================================= */
 
@@ -263,103 +259,54 @@
     transition: all 0.15s ease !important;
     }
 
-    @media (min-width: 768px) {
-        .container-editorial { padding-left: 2.5rem; padding-right: 2.5rem; }
-    }
-    @media (min-width: 1024px) {
-        .container-editorial { padding-left: 4rem; padding-right: 4rem; }
-    }
+    @media (min-width: 768px) { .container-editorial { padding-inline: 2.5rem; } }
 
     .eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        color: var(--color-butter);
-        background-color: var(--color-nebula);
-        display: inline-block;
-        padding: 0.35rem 0.85rem;
-        border-radius: 9999px;
-        border: 2px dashed var(--color-lavender);
+        display: inline-block; padding: .3rem .9rem; border-radius: 9999px;
+        background: var(--color-sun); color: var(--color-cream); border: 2px solid var(--color-cream);
+        font-family: var(--font-display); font-weight: 600; font-size: .85rem;
     }
-
-    .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 9999px;
-        background-color: var(--color-peach);
-        color: var(--color-space);
-        font-family: var(--font-display);
-        font-weight: 600;
-        border: 3px solid var(--color-space);
-        box-shadow: 4px 4px 0 0 var(--color-butter);
-        transition: all 0.15s ease;
+    .btn-primary, .btn-outline {
+        display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.4rem; border-radius: 9999px;
+        border: 2px solid var(--color-cream); box-shadow: 4px 4px 0 var(--color-cream);
+        font-family: var(--font-display); font-weight: 600; transition: transform .15s ease, box-shadow .15s ease;
     }
-    .btn-primary:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0 0 var(--color-butter);
-    }
-
-    .btn-outline {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 9999px;
-        border: 2px solid var(--color-lavender);
-        color: var(--color-cream);
-        font-family: var(--font-display);
-        font-weight: 500;
-        transition: all 0.15s ease;
-    }
-    .btn-outline:hover {
-        background-color: var(--color-nebula);
-        border-color: var(--color-pink);
-        color: var(--color-pink);
-    }
+    .btn-primary { background: var(--color-peach); color: #fff; }
+    .btn-outline { background: #fff; color: var(--color-cream); }
+    .btn-primary:hover, .btn-outline:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--color-cream); }
 
     .glass-card {
-        background-color: var(--color-nebula);
-        border: 2px dashed var(--color-lavender);
-        border-radius: 1.5rem;
-        box-shadow: 6px 6px 0 0 rgba(255, 230, 153, 0.15);
-        position: relative;
+        position: relative; background: #fff; border: 2px solid var(--color-cream);
+        border-radius: 1.25rem; box-shadow: 6px 6px 0 rgba(31, 33, 80, .14);
     }
-
-    .section-title {
-        font-size: 2.5rem;
-        line-height: 1.1;
-        font-family: var(--font-display);
-        font-weight: 700;
-        color: var(--color-cream);
-    }
-    @media (min-width: 768px) {
-        .section-title { font-size: 4rem; }
-    }
+    .section-title { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1.1; }
+    @media (min-width: 768px) { .section-title { font-size: 3rem; } }
 
     .sticker {
-        display: inline-block;
-        padding: 0.25rem 0.75rem;
-        border-radius: 0.75rem;
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 0.875rem;
-        box-shadow: 3px 3px 0 0 rgba(0,0,0,0.35);
+        display: inline-block; padding: .2rem .8rem; border-radius: 9999px; border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(31, 33, 80, .22);
+        font-family: var(--font-display); font-weight: 600; font-size: .875rem;
     }
 
-    .cosmic-dot {
-        position: absolute;
-        border-radius: 9999px;
-        pointer-events: none;
+    /* Judul huruf warna-warni di beranda */
+    .hero-word {
+        display: flex; justify-content: center; font-family: var(--font-display); font-weight: 700;
+        font-size: clamp(2.6rem, 13vw, 9rem); line-height: 1; text-transform: uppercase;
     }
-    }
+    .hero-word span { display: inline-block; text-shadow: .045em .06em 0 var(--color-cream); }
+    .hero-word span:nth-child(odd) { transform: rotate(-4deg); }
+    .hero-word span:nth-child(even) { transform: rotate(3deg) translateY(.05em); }
+    .hero-word span:nth-child(5n+1) { color: #F0582F; }
+    .hero-word span:nth-child(5n+2) { color: #FFC93C; }
+    .hero-word span:nth-child(5n+3) { color: #17A66B; }
+    .hero-word span:nth-child(5n+4) { color: #3D63F0; }
+    .hero-word span:nth-child(5n+5) { color: #F25C9A; }
 
-        @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    /* Kotak seleksi ala aplikasi desain */
+    .select-box { position: relative; border: 2px solid var(--color-butter); }
+    .select-box::before, .select-box::after {
+        content: ""; position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--color-butter);
     }
-    .animate-marquee {
-    animation: marquee 25s linear infinite;
-    }
+    .select-box::before { top: -6px; left: -6px; }
+    .select-box::after { bottom: -6px; right: -6px; }
+}

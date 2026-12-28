@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PersonalJobApplication extends Model
 {
+    use BelongsToCurrentUser;
+
     use HasFactory, SoftDeletes;
 
     protected $table = 'personal_job_applications';

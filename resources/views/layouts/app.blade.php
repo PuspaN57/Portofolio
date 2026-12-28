@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" >
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,11 +18,10 @@
 
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" />
-    <link rel="stylesheet" href=".../build/assets/app-CNH0cpmU.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-charcoal text-warm font-body selection:bg-accent selection:text-charcoal">
+<body class="min-h-screen font-body selection:bg-sun">
 
     @include('partials.navbar')
 

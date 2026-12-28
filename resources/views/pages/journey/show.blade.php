@@ -6,7 +6,6 @@
 @section('content')
 
 <section class="relative container-editorial pt-12 pb-8 overflow-hidden">
-    <span class="absolute top-10 right-10 text-butter text-3xl animate-twinkle">✦</span>
 
     <a href="{{ route('journal') }}" class="inline-flex items-center gap-2 text-sm text-lavender hover:text-butter transition mb-6 font-mono">← Back to Journal</a>
 
@@ -42,7 +41,7 @@
 
 @if($related->isNotEmpty())
 <section class="container-editorial pb-24 border-t-2 border-dashed border-lavender/30 pt-16">
-    <p class="eyebrow mb-3">🛸 More Notes</p>
+    <p class="eyebrow mb-3">More Notes</p>
     <h2 class="section-title mb-8">Related <span class="text-pink">Reading.</span></h2>
     <div class="grid md:grid-cols-3 gap-6">
         @foreach($related as $rel)

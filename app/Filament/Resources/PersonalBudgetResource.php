@@ -22,7 +22,7 @@ class PersonalBudgetResource extends Resource
     {
         return $form->schema([
             Forms\Components\Select::make('category_id')
-                ->relationship('category', 'name', fn ($q) => $q->where('type', 'expense'))
+                ->relationship('category', 'name', fn ($query) => $query->where('type', 'expense'))
                 ->required()->searchable()->preload(),
             Forms\Components\TextInput::make('month')->required()
                 ->placeholder('YYYY-MM')->default(now()->format('Y-m')),

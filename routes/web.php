@@ -101,7 +101,14 @@ Route::get('/sitemap.xml', function () {
 })->name('sitemap');
 
 
-Route::middleware('auth')->prefix('admin/export')->name('admin.export.')->group(function () {
+// Verifikasi kode email untuk admin
+Route::middleware(['auth', 'throttle:20,1'])->controller(\App\Http\Controllers\Admin\EmailCodeController::class)->group(function () {
+    Route::get('/admin-verifikasi', 'show')->name('admin.code.show');
+    Route::post('/admin-verifikasi', 'verify')->name('admin.code.verify');
+    Route::post('/admin-verifikasi/ulang', 'resend')->name('admin.code.resend');
+});
+
+Route::middleware(['auth', \App\Http\Middleware\RequireEmailCode::class])->prefix('admin/export')->name('admin.export.')->group(function () {
     Route::get('/transactions', [ExportController::class, 'transactions'])->name('transactions');
     Route::get('/tasks', [ExportController::class, 'tasks'])->name('tasks');
     Route::get('/goals', [ExportController::class, 'goals'])->name('goals');

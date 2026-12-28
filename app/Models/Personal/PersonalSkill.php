@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PersonalSkill extends Model
 {
+    use BelongsToCurrentUser;
+
     use HasFactory;
 
     protected $table = 'personal_skills';

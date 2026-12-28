@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PersonalNotification extends Model
 {
+    use BelongsToCurrentUser;
+
     protected $table = 'personal_notifications';
     protected $fillable = [
         'user_id', 'title', 'message', 'category', 'priority',

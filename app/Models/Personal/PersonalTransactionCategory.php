@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PersonalTransactionCategory extends Model
 {
+    use BelongsToCurrentUser;
+
     protected $table = 'personal_transaction_categories';
     protected $fillable = ['user_id', 'name', 'type', 'color_hex', 'icon', 'is_default'];
     protected $casts = ['is_default' => 'boolean'];

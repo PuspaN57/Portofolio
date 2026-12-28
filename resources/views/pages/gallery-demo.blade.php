@@ -5,11 +5,8 @@
 @section('content')
 <section class="relative container-editorial py-16 overflow-hidden">
     {{-- Dekorasi bintang --}}
-    <span class="absolute top-10 right-10 text-butter text-3xl animate-twinkle">✦</span>
-    <span class="absolute top-40 left-6 text-pink text-2xl animate-twinkle" style="animation-delay:1s">★</span>
-    <span class="absolute bottom-10 right-1/4 text-mint text-2xl animate-float">🪐</span>
 
-    <p class="eyebrow mb-4">🛸 Interactive 3D Gallery</p>
+    <p class="eyebrow mb-4">Interactive 3D Gallery</p>
     <h1 class="font-display font-bold text-4xl md:text-6xl tracking-tight mb-8">
         Explore in <span class="text-pink">3D.</span>
     </h1>

@@ -28,7 +28,7 @@ class ProjectResource extends Resource
                         ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
                     Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true),
                     Forms\Components\Select::make('category_id')
-                        ->relationship('category', 'name', fn ($q) => $q->where('type', 'portfolio'))
+                        ->relationship('category', 'name', fn ($query) => $query->where('type', 'portfolio'))
                         ->searchable()->preload(),
                     Forms\Components\DatePicker::make('project_date'),
                     Forms\Components\TextInput::make('role'),
@@ -55,6 +55,14 @@ class ProjectResource extends Resource
                     Forms\Components\FileUpload::make('cover_image')
                         ->image()->directory('projects/cover')->visibility('public'),
                     Forms\Components\TextInput::make('cover_alt'),
+                ]),
+
+            Forms\Components\Section::make('Link')
+                ->columns(3)
+                ->schema([
+                    Forms\Components\TextInput::make('video_url')->label('Video (YouTube/Vimeo)')->url()->maxLength(255),
+                    Forms\Components\TextInput::make('demo_url')->label('Demo / prototipe')->url()->maxLength(255),
+                    Forms\Components\TextInput::make('repo_url')->label('GitHub')->url()->maxLength(255),
                 ]),
 
             Forms\Components\Section::make('Relations')

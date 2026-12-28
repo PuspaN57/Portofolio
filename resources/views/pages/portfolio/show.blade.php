@@ -6,7 +6,6 @@
     @section('content')
 
     <section class="relative container-editorial pt-12 pb-8 overflow-hidden">
-        <span class="absolute top-10 right-10 text-butter text-3xl animate-twinkle">✦</span>
 
         {{-- Back link --}}
         <a href="{{ route('portfolio') }}" class="inline-flex items-center gap-2 text-sm text-lavender hover:text-butter transition mb-6 font-mono">
@@ -40,6 +39,36 @@
     </section>
     @endif
 
+    {{-- VIDEO, LINK, MODEL 3D --}}
+    @if($project->video_url || $project->demo_url || $project->repo_url)
+    <section class="container-editorial pb-12">
+        @if($project->video_embed_url)
+            <iframe src="{{ $project->video_embed_url }}" title="{{ $project->title }}" class="w-full aspect-video rounded-2xl mb-6" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        @endif
+        <div class="flex flex-wrap gap-3">
+            @if($project->video_url && ! $project->video_embed_url)
+                <a href="{{ $project->video_url }}" target="_blank" rel="noopener" class="btn-outline">Tonton video</a>
+            @endif
+            @if($project->demo_url)
+                <a href="{{ $project->demo_url }}" target="_blank" rel="noopener" class="btn-primary">Lihat demo</a>
+            @endif
+            @if($project->repo_url)
+                <a href="{{ $project->repo_url }}" target="_blank" rel="noopener" class="btn-outline">Kode di GitHub</a>
+            @endif
+        </div>
+    </section>
+    @endif
+
+    @foreach($project->models->where('status', 'published') as $model)
+    <section class="container-editorial pb-12">
+        <x-three-viewer
+            :model-url="route('models.stream', $model->slug)"
+            :thumbnail-url="$model->thumbnail_url"
+            :title="$model->title"
+            :environment="$model->environment_settings['lighting'] ?? 'studio'" />
+    </section>
+    @endforeach
+
     {{-- MAIN CONTENT --}}
     <section class="container-editorial pb-16">
         <div class="grid md:grid-cols-3 gap-8">
@@ -47,42 +76,42 @@
             <div class="md:col-span-2 space-y-8">
                 @if($project->description)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">📝 About</p>
+                        <p class="eyebrow mb-3">About</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->description }}</div>
                     </div>
                 @endif
 
                 @if($project->background)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">🌌 Background</p>
+                        <p class="eyebrow mb-3">Background</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->background }}</div>
                     </div>
                 @endif
 
                 @if($project->objective)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">🎯 Objective</p>
+                        <p class="eyebrow mb-3">Objective</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->objective }}</div>
                     </div>
                 @endif
 
                 @if($project->creative_process)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">✨ Creative Process</p>
+                        <p class="eyebrow mb-3">Creative Process</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->creative_process }}</div>
                     </div>
                 @endif
 
                 @if($project->challenges)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">🔥 Challenges</p>
+                        <p class="eyebrow mb-3">Challenges</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->challenges }}</div>
                     </div>
                 @endif
 
                 @if($project->final_result)
                     <div class="glass-card p-8">
-                        <p class="eyebrow mb-3">🏆 Final Result</p>
+                        <p class="eyebrow mb-3">Final Result</p>
                         <div class="text-lavender leading-relaxed whitespace-pre-line">{{ $project->final_result }}</div>
                     </div>
                 @endif
@@ -91,7 +120,7 @@
             {{-- Right: metadata --}}
             <div class="space-y-6">
                 <div class="glass-card p-6">
-                    <p class="eyebrow mb-4">🪐 Info</p>
+                    <p class="eyebrow mb-4">Info</p>
                     <ul class="space-y-3 text-sm">
                         @if($project->role)
                             <li><span class="text-lilac font-mono">Role:</span><br><span class="text-cream font-medium">{{ $project->role }}</span></li>
@@ -107,7 +136,7 @@
 
                 @if($project->skills->isNotEmpty())
                     <div class="glass-card p-6">
-                        <p class="eyebrow mb-4">💡 Skills</p>
+                        <p class="eyebrow mb-4">Skills</p>
                         <div class="flex flex-wrap gap-2">
                             @foreach($project->skills as $skill)
                                 <span class="sticker bg-mint text-space text-xs">{{ $skill->name }}</span>
@@ -122,7 +151,7 @@
     {{-- GALLERY --}}
     @if($project->images->isNotEmpty())
     <section class="container-editorial pb-16">
-        <p class="eyebrow mb-3">📸 Gallery</p>
+        <p class="eyebrow mb-3">Gallery</p>
         <h2 class="section-title mb-8">Project <span class="text-pink">Gallery.</span></h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach($project->images as $image)
@@ -139,7 +168,7 @@
     {{-- RELATED --}}
     @if($related->isNotEmpty())
     <section class="container-editorial pb-24 border-t-2 border-dashed border-lavender/30 pt-16">
-        <p class="eyebrow mb-3">🛸 More Works</p>
+        <p class="eyebrow mb-3">More Works</p>
         <h2 class="section-title mb-8">Related <span class="text-butter">Projects.</span></h2>
         <div class="grid md:grid-cols-3 gap-6">
             @foreach($related as $rel)

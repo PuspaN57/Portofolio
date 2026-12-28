@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PersonalDebt extends Model
 {
+    use BelongsToCurrentUser;
+
     use SoftDeletes;
 
     protected $table = 'personal_debts';
